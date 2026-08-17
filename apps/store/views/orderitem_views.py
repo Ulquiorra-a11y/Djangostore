@@ -5,12 +5,18 @@ from apps.store.serializers.orderitem import OrderItemSerializer, OrderItemDetai
 
 class OrderItemListAPIView(ListAPIView):
     queryset = OrderItem.objects.all()
-    serializer_class = OrderItemSerializer
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return OrderItemSerializer
+        return OrderItemDetailSerializer
 
-class OrderItemCreateAPIView(CreateAPIView):
-    queryset = OrderItem.objects.all()
-    serializer_class = OrderItemDetailSerializer
+# class OrderItemCreateAPIView(CreateAPIView):
+#     queryset = OrderItem.objects.all()
+#     serializer_class = OrderItemDetailSerializer
 
 class OrderItemDetailAPIView(RetrieveUpdateDestroyAPIView):
     queryset = OrderItem.objects.all()
-    serializer_class = OrderItemDetailSerializer
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return OrderItemSerializer
+        return OrderItemDetailSerializer

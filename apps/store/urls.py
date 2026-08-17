@@ -15,43 +15,50 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from rest_framework import routers
 
-from apps.store.views.category_views import CategoryCreateListAPIView,CategoryRetrieveUpdateDestroyAPIView
-from apps.store.views.product_views import ProductListAPIView, ProductRetrieveUpdateDestroyAPIView, ProductCreateAPIView
-from apps.store.views.supplier_views import SupplierListCreateAPIView, SupplierRetrieveUpdateDestroyAPIView
-from apps.store.views.productdetail_views import ProductDetailListAPIView, ProductDetailRetrieveUpdateDestroyAPIView, ProductDetailCreateAPIView
-from apps.store.views.address_views import AddressListCreateAPIView, AddressRetrieveUpdateDestroyAPIView
-from apps.store.views.customer_views import CustomerCreateAPIView,CustomerlistAPIView,CustomerDetailAPIView
-from apps.store.views.orders_views import OrderListAPIView, OrderCreateAPIView, OrderDetailAPIView
-from apps.store.views.orderitem_views import OrderItemCreateAPIView, OrderItemDetailAPIView, OrderItemListAPIView
+from apps.store.views.category_views import CategoryViewSet #CategoryCreateListAPIView, CategoryRetrieveUpdateDestroyAPIView,
+from apps.store.views.product_views import ProductListAPIView, ProductRetrieveUpdateDestroyAPIView #ProductCreateAPIView
+from apps.store.views.supplier_views import SupplierViewSet #SupplierListCreateAPIView, SupplierRetrieveUpdateDestroyAPIView,
+
+from apps.store.views.productdetail_views import ProductDetailListAPIView, ProductDetailRetrieveUpdateDestroyAPIView
+from apps.store.views.address_views import AddressViewSet #AddressListCreateAPIView, AddressRetrieveUpdateDestroyAPIView
+from apps.store.views.customer_views import CustomerlistAPIView,CustomerDetailAPIView
+from apps.store.views.orders_views import OrderListAPIView, OrderDetailAPIView
+from apps.store.views.orderitem_views import OrderItemDetailAPIView, OrderItemListAPIView
 
 # from .views import library
 
+router = routers.DefaultRouter()
+router.register(r'categories', CategoryViewSet)
+router.register(r'suppliers', SupplierViewSet)
+router.register(r'address', AddressViewSet)
 
 urlpatterns = [
-    path('category/', CategoryCreateListAPIView.as_view()),
-    path('category/<uuid:pk>/', CategoryRetrieveUpdateDestroyAPIView.as_view()),
+    # path('category/', CategoryCreateListAPIView.as_view()),
+    # path('category/<uuid:pk>/', CategoryRetrieveUpdateDestroyAPIView.as_view()),
     path('products/', ProductListAPIView.as_view()),
-    path('products/create/', ProductCreateAPIView.as_view()),
+    # path('products/create/', ProductCreateAPIView.as_view()),
     path('products/<uuid:pk>/', ProductRetrieveUpdateDestroyAPIView.as_view()),
-    path('suppliers/', SupplierListCreateAPIView.as_view()),
-    path('suppliers/<uuid:pk>/', SupplierRetrieveUpdateDestroyAPIView.as_view()),
-    path('productdetail/', ProductDetailListAPIView.as_view()),
-    path('productdetail/<uuid:pk>', ProductDetailRetrieveUpdateDestroyAPIView.as_view()),
-    path('productdetail/create/', ProductDetailCreateAPIView.as_view()),
-    path('addresses/', AddressListCreateAPIView.as_view()),
-    path('addresses/<uuid:pk>/', AddressRetrieveUpdateDestroyAPIView.as_view()),
+    # path('suppliers/', SupplierListCreateAPIView.as_view()),
+    # path('suppliers/<uuid:pk>/', SupplierRetrieveUpdateDestroyAPIView.as_view()),
+    # path('productdetail/', ProductDetailListAPIView.as_view()),
+    # path('productdetail/<uuid:pk>', ProductDetailRetrieveUpdateDestroyAPIView.as_view()),
+    # path('productdetail/create/', ProductDetailCreateAPIView.as_view()),
+    # path('addresses/', AddressListCreateAPIView.as_view()),
+    # path('addresses/<uuid:pk>/', AddressRetrieveUpdateDestroyAPIView.as_view()),
     path('customers', CustomerlistAPIView.as_view()),
-    path('customers/create/', CustomerCreateAPIView.as_view()),
+    # path('customers/create/', CustomerCreateAPIView.as_view()),
     path('customers/<uuid:pk>/', CustomerDetailAPIView.as_view()),
     path('orders/', OrderListAPIView.as_view()),
-    path('orders/create/', OrderCreateAPIView.as_view()),
+    # path('orders/create/', OrderCreateAPIView.as_view()),
     path('orders/<uuid:pk>/', OrderDetailAPIView.as_view()),
     path('orderitems/', OrderItemListAPIView.as_view()),
-    path('orderitems/create/', OrderItemCreateAPIView.as_view()),
+    # path('orderitems/create/', OrderItemCreateAPIView.as_view()),
     path('orderitems/<uuid:pk>/', OrderItemDetailAPIView.as_view()),
 
+    path('', include(router.urls)),
 
 
 ]

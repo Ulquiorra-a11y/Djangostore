@@ -5,17 +5,24 @@ from rest_framework.generics import CreateAPIView, RetrieveAPIView, ListAPIView,
 
 from apps.store.models import Product
 from apps.store.serializers.product import ProductSerializer, ProductCreateSerializer
+from django_filters.rest_framework import filters, DjangoFilterBackend
 
 
-class ProductListAPIView(ListAPIView):
+class ProductListAPIView(ListCreateAPIView):
     queryset = Product.objects.all()
-    serializer_class = ProductSerializer
+    # serializer_class = ProductSerializer
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return ProductSerializer
+        return ProductCreateSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ['category','price']
 
 
-class ProductCreateAPIView(CreateAPIView):
-    queryset = Product.objects.all()
-    serializer_class = ProductCreateSerializer
 
 class ProductRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
-    serializer_class = ProductCreateSerializer
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return ProductSerializer
+        return ProductCreateSerializer
