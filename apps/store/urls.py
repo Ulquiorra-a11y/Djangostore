@@ -22,7 +22,7 @@ from apps.store.views.category_views import CategoryViewSet #CategoryCreateListA
 from apps.store.views.product_views import ProductListAPIView, ProductRetrieveUpdateDestroyAPIView #ProductCreateAPIView
 from apps.store.views.supplier_views import SupplierViewSet #SupplierListCreateAPIView, SupplierRetrieveUpdateDestroyAPIView,
 
-from apps.store.views.productdetail_views import ProductDetailListAPIView, ProductDetailRetrieveUpdateDestroyAPIView
+from apps.store.views.productdetail_views import ProductDetailListAPIView,ProductDetailRetrieveUpdateDestroyAPIView
 from apps.store.views.address_views import AddressViewSet #AddressListCreateAPIView, AddressRetrieveUpdateDestroyAPIView
 from apps.store.views.customer_views import CustomerlistAPIView,CustomerDetailAPIView
 from apps.store.views.orders_views import OrderListAPIView, OrderDetailAPIView
@@ -57,7 +57,8 @@ urlpatterns = [
     path('orderitems/', OrderItemListAPIView.as_view()),
     # path('orderitems/create/', OrderItemCreateAPIView.as_view()),
     path('orderitems/<uuid:pk>/', OrderItemDetailAPIView.as_view()),
-
+    path('productitem/', ProductDetailListAPIView.as_view()),
+    path('productitem/<uuid:pk>/', ProductDetailRetrieveUpdateDestroyAPIView.as_view()),
     path('', include(router.urls)),
 
 

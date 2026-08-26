@@ -5,6 +5,7 @@ from apps.store.serializers.order import OrderSerializer, OrderDetailSerializer
 
 class OrderListAPIView(ListAPIView):
     queryset = Order.objects.all()
+
     def get_serializer_class(self):
         if self.request.method == 'GET':
             return OrderSerializer
