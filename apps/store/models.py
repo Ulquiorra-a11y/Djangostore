@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 import uuid
 from django.utils.translation import gettext_lazy as _
@@ -116,10 +117,10 @@ class Customer(UniqueID):
 
 
 class Order(UniqueID):
-    customer = models.ForeignKey(Customer, blank=True, related_name='orders',
+    customer = models.ForeignKey(Customer, blank=True, related_name='orders',null=True,
                                  on_delete=models.PROTECT, verbose_name=_('Customer'))
     order_date = models.DateTimeField(auto_now_add=True, verbose_name=_('Order date'))
-
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,blank=True, null=True, on_delete=models.PROTECT, related_name='orders',)
     def __str__(self):
         return f"Order {self.id} by {self.customer}"
 
@@ -127,6 +128,7 @@ class Order(UniqueID):
         db_table = 'store_order'
         ordering = ('-order_date',)
         get_latest_by = 'order_date'
+        permissions = [('can_view_statistics', 'Can view statistics'),]
 
 
 class OrderItem(UniqueID):

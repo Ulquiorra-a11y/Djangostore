@@ -25,7 +25,7 @@ from apps.store.views.supplier_views import SupplierViewSet #SupplierListCreateA
 from apps.store.views.productdetail_views import ProductDetailListAPIView,ProductDetailRetrieveUpdateDestroyAPIView
 from apps.store.views.address_views import AddressViewSet #AddressListCreateAPIView, AddressRetrieveUpdateDestroyAPIView
 from apps.store.views.customer_views import CustomerlistAPIView,CustomerDetailAPIView
-from apps.store.views.orders_views import OrderListAPIView, OrderDetailAPIView
+from apps.store.views.orders_views import OrderListAPIView, OrderDetailAPIView, statistics
 from apps.store.views.orderitem_views import OrderItemDetailAPIView, OrderItemListAPIView
 
 # from .views import library
@@ -54,6 +54,7 @@ urlpatterns = [
     path('orders/', OrderListAPIView.as_view()),
     # path('orders/create/', OrderCreateAPIView.as_view()),
     path('orders/<uuid:pk>/', OrderDetailAPIView.as_view()),
+    path('orders/statistics/', statistics),
     path('orderitems/', OrderItemListAPIView.as_view()),
     # path('orderitems/create/', OrderItemCreateAPIView.as_view()),
     path('orderitems/<uuid:pk>/', OrderItemDetailAPIView.as_view()),

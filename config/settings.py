@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'drf_spectacular',
     'django_filters',
     'rest_framework.authtoken',
     'rest_framework_simplejwt',
@@ -114,9 +115,11 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
 
+
     ],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
+        'apps.store.permission.ModelPermissions'
     ],
     'DEFAULT_THROTTLE_CLASSES': [
         'rest_framework.throttling.AnonRateThrottle',
@@ -126,6 +129,15 @@ REST_FRAMEWORK = {
         'anon': '100/day',
         'user': '1000/day'
     },
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
+
+}
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Spectacular REST Framework',
+    'VERSION': 1,
+    'DESCRIPTION': 'Spectacular REST Framework',
+
 }
 
 SIMPLE_JWT = {

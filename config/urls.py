@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 
 from django.urls import path, include
+from drf_spectacular.views import SpectacularSwaggerView , SpectacularAPIView, SpectacularRedocView
 from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework.decorators import permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.store.views.logout_views import LogoutView
 
@@ -28,5 +31,9 @@ urlpatterns = [
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('logout/', LogoutView.as_view(), name='logout'),
+    path('swagger/', SpectacularSwaggerView.as_view(permission_classes=[IsAuthenticated]), name='spectacular_swagger'),
+    path('docs/', SpectacularRedocView.as_view(), name='docs'),
+
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
 
 ]
