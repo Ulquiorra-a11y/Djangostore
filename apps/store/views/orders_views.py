@@ -13,12 +13,15 @@ from drf_spectacular.types import OpenApiTypes
 
 
 
+# @extend_schema(
+#     summary="get count of orders",
+#     responses={
+#         status.HTTP_200_OK: OpenApiTypes.INT
+#
+#     }
+# )
 @extend_schema(
-    summary="get count of orders",
-    responses={
-        status.HTTP_200_OK: OpenApiTypes.INT
-
-    }
+    exclude=True
 )
 @api_view(['GET'])
 @permission_classes([CanViewStatistics])
